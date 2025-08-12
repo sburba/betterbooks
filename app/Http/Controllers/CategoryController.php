@@ -3,9 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Responses\IsbnListResponse;
-use App\Services\BookService;
 use App\Services\CategoryService;
-use Illuminate\Http\Request;
 
 class CategoryController
 {
