@@ -62,7 +62,6 @@ class BookService
             $this->log->error("More than one author with the same name", ['author_name' => $author_name]);
             throw new RuntimeException("More than one author with the same name");
         }
-        $author_id = null;
         if ($author_result->count() === 0) {
             $author_id = $this->db->table('author')->insertGetId(['name' => $author_name]);
         } else {
@@ -70,7 +69,7 @@ class BookService
         }
 
         $category_ids = [];
-        if ($category_names) {
+        if (!$category_names->isEmpty()) {
             $categories = $category_names->map(function (string $category_name) {
                 return ['name' => $category_name];
             });
