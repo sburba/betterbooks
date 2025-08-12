@@ -5,5 +5,6 @@ use App\Http\Controllers\BookController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/isbns', [BookController::class, 'getIsbns']);
+Route::get('/books', [BookController::class, 'getBooks']);
+Route::post('/book', [BookController::class, 'createBook']);
 Route::get('/categories', [CategoryController::class, 'getCategories']);

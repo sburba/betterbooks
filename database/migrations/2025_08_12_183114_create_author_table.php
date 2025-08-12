@@ -12,8 +12,8 @@ return new class extends Migration {
     {
         DB::statement(<<<'EOD'
             CREATE TABLE author (
-                id integer primary key,
-                name TEXT NOT NULL
+                id INTEGER PRIMARY KEY,
+                name TEXT NOT NULL UNIQUE
             )
             EOD
         );
